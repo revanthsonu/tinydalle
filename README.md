@@ -22,7 +22,7 @@ It trains end to end on a laptop CPU in about 25 minutes.
 ## Installation
 
 ```bash
-git clone <your-repo-url> tinydalle && cd tinydalle
+git clone https://github.com/revanthsonu/tinydalle.git tinydalle && cd tinydalle
 pip install "jax[cpu]" numpy matplotlib    # use jax[cuda12] for an NVIDIA GPU
 ```
 
