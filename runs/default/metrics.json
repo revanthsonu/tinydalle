@@ -1,0 +1,316 @@
+{
+  "config": {
+    "seed": 0,
+    "img_size": 24,
+    "n_train": 30000,
+    "n_val": 2000,
+    "n_heldout_combos": 16,
+    "vq": {
+      "patch": 4,
+      "hidden": 64,
+      "latent_dim": 16,
+      "n_blocks": 2,
+      "codebook_size": 256,
+      "beta": 0.25,
+      "lr": 0.002,
+      "warmup": 100,
+      "steps": 3000,
+      "batch": 128,
+      "ema_decay": 0.99,
+      "dead_thresh": 1.0,
+      "restart_every": 25,
+      "restart_until": 0.8
+    },
+    "tf": {
+      "d_model": 128,
+      "n_heads": 4,
+      "n_layers": 4,
+      "mlp_ratio": 4,
+      "p_uncond": 0.15,
+      "lr": 0.001,
+      "warmup": 200,
+      "steps": 4000,
+      "batch": 64,
+      "weight_decay": 0.01,
+      "eval_every": 500
+    },
+    "clf_steps": 1500,
+    "eval": {
+      "guidance": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "n_per_seen": 4,
+      "n_per_heldout": 16,
+      "temperature": 1.0,
+      "top_k": null,
+      "cond_top_p": 0.8,
+      "sample_batch": 256
+    }
+  },
+  "vqvae": {
+    "val_mse": 0.0010486406972631812,
+    "val_psnr_db": 29.79373550415039,
+    "val_foreground_mse": 0.008131046779453754,
+    "codes_used_on_train": 256,
+    "code_perplexity_train": 30.55889010065124,
+    "tokens_per_image": 36
+  },
+  "likelihood_bits_per_token": {
+    "val_cond": 1.0808426835603597,
+    "val_uncond": 1.5242423346220728,
+    "heldout_cond": 1.4791729051022668,
+    "heldout_uncond": 1.9402418817309741
+  },
+  "nll_gap_bits_per_image": {
+    "seen": 15.962387438221668,
+    "heldout": 16.598483158633456,
+    "max_possible_if_uncond_were_optimal": 7.459431618637297
+  },
+  "judge": {
+    "acc_on_real_val": {
+      "size": 0.999,
+      "color": 0.9995,
+      "shape": 0.9935,
+      "vpos": 1.0,
+      "hpos": 1.0,
+      "all_correct": 0.992
+    },
+    "acc_on_vq_recon_val": {
+      "size": 0.9985,
+      "color": 0.9995,
+      "shape": 0.978,
+      "vpos": 1.0,
+      "hpos": 1.0,
+      "all_correct": 0.977
+    }
+  },
+  "guidance_sweep": [
+    {
+      "variant": "plain",
+      "guidance": 0.0,
+      "seen": {
+        "size": 0.5213068181818182,
+        "color": 0.15625,
+        "shape": 0.25426136363636365,
+        "vpos": 0.4744318181818182,
+        "hpos": 0.5042613636363636,
+        "all_correct": 0.002840909090909091
+      },
+      "heldout": {
+        "size": 0.52734375,
+        "color": 0.1484375,
+        "shape": 0.23046875,
+        "vpos": 0.51171875,
+        "hpos": 0.48828125,
+        "all_correct": 0.0078125
+      },
+      "frechet_distance_seen": 117.89193583858196,
+      "diversity_heldout": 0.2151084542274475
+    },
+    {
+      "variant": "plain",
+      "guidance": 1.0,
+      "seen": {
+        "size": 0.9573863636363636,
+        "color": 0.9730113636363636,
+        "shape": 0.859375,
+        "vpos": 0.9943181818181818,
+        "hpos": 0.9914772727272727,
+        "all_correct": 0.8125
+      },
+      "heldout": {
+        "size": 0.93359375,
+        "color": 0.98046875,
+        "shape": 0.7421875,
+        "vpos": 0.99609375,
+        "hpos": 0.99609375,
+        "all_correct": 0.7109375
+      },
+      "frechet_distance_seen": 58.12112201204127,
+      "diversity_heldout": 0.16404080390930176
+    },
+    {
+      "variant": "plain",
+      "guidance": 2.0,
+      "seen": {
+        "size": 0.9502840909090909,
+        "color": 0.9715909090909091,
+        "shape": 0.8536931818181818,
+        "vpos": 0.9829545454545454,
+        "hpos": 0.9829545454545454,
+        "all_correct": 0.8153409090909091
+      },
+      "heldout": {
+        "size": 0.93359375,
+        "color": 0.95703125,
+        "shape": 0.6796875,
+        "vpos": 0.94921875,
+        "hpos": 0.96875,
+        "all_correct": 0.6328125
+      },
+      "frechet_distance_seen": 150.0789163051004,
+      "diversity_heldout": 0.1719091236591339
+    },
+    {
+      "variant": "plain",
+      "guidance": 3.0,
+      "seen": {
+        "size": 0.8480113636363636,
+        "color": 0.8806818181818182,
+        "shape": 0.6264204545454546,
+        "vpos": 0.890625,
+        "hpos": 0.9048295454545454,
+        "all_correct": 0.5113636363636364
+      },
+      "heldout": {
+        "size": 0.85546875,
+        "color": 0.87890625,
+        "shape": 0.53515625,
+        "vpos": 0.8125,
+        "hpos": 0.89453125,
+        "all_correct": 0.421875
+      },
+      "frechet_distance_seen": 430.5941135207904,
+      "diversity_heldout": 0.19573882222175598
+    },
+    {
+      "variant": "plain",
+      "guidance": 5.0,
+      "seen": {
+        "size": 0.7045454545454546,
+        "color": 0.6676136363636364,
+        "shape": 0.5,
+        "vpos": 0.7258522727272727,
+        "hpos": 0.734375,
+        "all_correct": 0.20738636363636365
+      },
+      "heldout": {
+        "size": 0.83203125,
+        "color": 0.76953125,
+        "shape": 0.5078125,
+        "vpos": 0.734375,
+        "hpos": 0.80859375,
+        "all_correct": 0.2890625
+      },
+      "frechet_distance_seen": 1254.2118820122741,
+      "diversity_heldout": 0.23314981162548065
+    },
+    {
+      "variant": "cond_nucleus",
+      "guidance": 0.0,
+      "seen": {
+        "size": 0.8536931818181818,
+        "color": 0.9701704545454546,
+        "shape": 0.7642045454545454,
+        "vpos": 0.9772727272727273,
+        "hpos": 0.9630681818181818,
+        "all_correct": 0.6178977272727273
+      },
+      "heldout": {
+        "size": 0.734375,
+        "color": 0.9765625,
+        "shape": 0.4921875,
+        "vpos": 0.94140625,
+        "hpos": 0.97265625,
+        "all_correct": 0.30859375
+      },
+      "frechet_distance_seen": 258.6786711251543,
+      "diversity_heldout": 0.138321653008461
+    },
+    {
+      "variant": "cond_nucleus",
+      "guidance": 1.0,
+      "seen": {
+        "size": 0.96875,
+        "color": 0.9957386363636364,
+        "shape": 0.921875,
+        "vpos": 1.0,
+        "hpos": 1.0,
+        "all_correct": 0.8977272727272727
+      },
+      "heldout": {
+        "size": 0.96875,
+        "color": 0.9921875,
+        "shape": 0.7734375,
+        "vpos": 1.0,
+        "hpos": 0.99609375,
+        "all_correct": 0.76171875
+      },
+      "frechet_distance_seen": 80.3612824485972,
+      "diversity_heldout": 0.15503403544425964
+    },
+    {
+      "variant": "cond_nucleus",
+      "guidance": 2.0,
+      "seen": {
+        "size": 0.9886363636363636,
+        "color": 0.9957386363636364,
+        "shape": 0.9446022727272727,
+        "vpos": 1.0,
+        "hpos": 0.9971590909090909,
+        "all_correct": 0.9346590909090909
+      },
+      "heldout": {
+        "size": 0.96875,
+        "color": 0.98828125,
+        "shape": 0.84375,
+        "vpos": 1.0,
+        "hpos": 0.99609375,
+        "all_correct": 0.8125
+      },
+      "frechet_distance_seen": 74.802964772608,
+      "diversity_heldout": 0.13714748620986938
+    },
+    {
+      "variant": "cond_nucleus",
+      "guidance": 3.0,
+      "seen": {
+        "size": 0.9886363636363636,
+        "color": 1.0,
+        "shape": 0.9630681818181818,
+        "vpos": 1.0,
+        "hpos": 0.9971590909090909,
+        "all_correct": 0.9517045454545454
+      },
+      "heldout": {
+        "size": 0.9765625,
+        "color": 0.99609375,
+        "shape": 0.8671875,
+        "vpos": 0.99609375,
+        "hpos": 1.0,
+        "all_correct": 0.85546875
+      },
+      "frechet_distance_seen": 107.95202151117064,
+      "diversity_heldout": 0.12983277440071106
+    },
+    {
+      "variant": "cond_nucleus",
+      "guidance": 5.0,
+      "seen": {
+        "size": 0.9914772727272727,
+        "color": 0.9971590909090909,
+        "shape": 0.96875,
+        "vpos": 1.0,
+        "hpos": 0.9985795454545454,
+        "all_correct": 0.9588068181818182
+      },
+      "heldout": {
+        "size": 0.9765625,
+        "color": 1.0,
+        "shape": 0.796875,
+        "vpos": 0.99609375,
+        "hpos": 1.0,
+        "all_correct": 0.78125
+      },
+      "frechet_distance_seen": 144.38566050398003,
+      "diversity_heldout": 0.1148068904876709
+    }
+  ],
+  "frechet_distance_floor_vq_recon": 5.603725927285268,
+  "real_diversity_heldout": 0.17165899276733398,
+  "wall_clock_seconds": 1566.6296548843384
+}

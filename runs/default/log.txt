@@ -1,0 +1,45 @@
+== 1. Toy multimodal dataset
+  vocab 24 words, caption length 8, 176 train combos, 16 held out
+  held-out: ['a small cyan cross at top right', 'a large red circle at top right', 'a small cyan square at bottom right', 'a large blue cross at top right'] ...
+== 2-3. Patch encoder/decoder + vector quantisation
+  VQ-VAE params: 173,504  codebook 256x16
+  vq step     0  rec 0.49120  commit 0.05691  active codes 256  restarted 83
+  vq step   500  rec 0.00382  commit 0.00392  active codes 256  restarted 2
+  vq step  1000  rec 0.00230  commit 0.00420  active codes 256  restarted 1
+  vq step  1500  rec 0.00184  commit 0.00409  active codes 256  restarted 1
+  vq step  2000  rec 0.00138  commit 0.00334  active codes 256  restarted 0
+  vq step  2500  rec 0.00120  commit 0.00319  active codes 256  restarted 0
+  vq step  2999  rec 0.00123  commit 0.00331  active codes 255  restarted 0
+   {'val_mse': 0.0010486406972631812, 'val_psnr_db': 29.79373550415039, 'val_foreground_mse': 0.008131046779453754, 'codes_used_on_train': 256, 'code_perplexity_train': 30.55889010065124, 'tokens_per_image': 36}
+== 4-6. Multimodal sequences, transformer, training
+  sequence: 8 text + 1 BOI + 36 image = 45 tokens; shared vocab 281
+  transformer params: 868,224
+  tf step   500  train 1.3706  val 1.3810 nats/token  lr 9.86e-04  166s
+  tf step  1000  train 1.0755  val 1.0856 nats/token  lr 9.05e-04  324s
+  tf step  1500  train 0.9222  val 0.9466 nats/token  lr 7.65e-04  479s
+  tf step  2000  train 0.8182  val 0.8704 nats/token  lr 5.88e-04  636s
+  tf step  2500  train 0.6764  val 0.8145 nats/token  lr 4.04e-04  796s
+  tf step  3000  train 0.6270  val 0.7794 nats/token  lr 2.45e-04  955s
+  tf step  3500  train 0.5655  val 0.7591 nats/token  lr 1.38e-04  1111s
+  tf step  4000  train 0.6365  val 0.7492 nats/token  lr 1.00e-04  1265s
+   bits per image token: {'val_cond': 1.081, 'val_uncond': 1.524, 'heldout_cond': 1.479, 'heldout_uncond': 1.94}
+   NLL gap uncond - cond (bits/image): {'seen': 15.96, 'heldout': 16.6, 'max_possible_if_uncond_were_optimal': 7.46}
+== 8a. Attribute classifier (the judge)
+  classifier step     0  loss 5.2345
+  classifier step   500  loss 0.1327
+  classifier step  1000  loss 0.0597
+  classifier step  1499  loss 0.0218
+   judge all-correct: real 0.992  vq-recon 0.977
+== 7. Classifier-free guided sampling
+  plain        w=0.0  all-correct seen 0.003  held-out 0.008  FD 117.89  diversity 0.2151  (4s, 960 images)
+  plain        w=1.0  all-correct seen 0.812  held-out 0.711  FD 58.12  diversity 0.1640  (3s, 960 images)
+  plain        w=2.0  all-correct seen 0.815  held-out 0.633  FD 150.08  diversity 0.1719  (3s, 960 images)
+  plain        w=3.0  all-correct seen 0.511  held-out 0.422  FD 430.59  diversity 0.1957  (3s, 960 images)
+  plain        w=5.0  all-correct seen 0.207  held-out 0.289  FD 1254.21  diversity 0.2331  (3s, 960 images)
+  cond_nucleus w=0.0  all-correct seen 0.618  held-out 0.309  FD 258.68  diversity 0.1383  (5s, 960 images)
+  cond_nucleus w=1.0  all-correct seen 0.898  held-out 0.762  FD 80.36  diversity 0.1550  (3s, 960 images)
+  cond_nucleus w=2.0  all-correct seen 0.935  held-out 0.812  FD 74.80  diversity 0.1371  (3s, 960 images)
+  cond_nucleus w=3.0  all-correct seen 0.952  held-out 0.855  FD 107.95  diversity 0.1298  (3s, 960 images)
+  cond_nucleus w=5.0  all-correct seen 0.959  held-out 0.781  FD 144.39  diversity 0.1148  (3s, 960 images)
+  FD floor (VQ recon vs real) 5.60; real-image diversity 0.1717
+== done in 26.1 min -> runs/default
